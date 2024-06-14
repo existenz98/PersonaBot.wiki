@@ -1,4 +1,4 @@
-
+ROS code running computer A can connect a ROS node running in the different computer B, as long as A and B are in the same local network.
 
 ROS2 command-line tools that you can use to verify the connection to the node and try sending commands:
 Here we use /cmdsub as an example.  This node controls robot body and arm motors.
@@ -63,7 +63,6 @@ Record a ROS2 bag file to capture all messages being exchanged. This is useful f
 ros2 bag record -a
 ```
 
-
 ***
 Firewall settings:
 ```bash
@@ -73,3 +72,16 @@ sudo iptables -A INPUT -p udp --dport 11311 -j ACCEPT
 sudo iptables -A OUTPUT -p udp --sport 11311 -j ACCEPT
 sudo iptables -A OUTPUT -o lo -j ACCEPT
 ```
+
+***
+Windows WSL2 Ubuntu:
+
+You need to let the VM to have use the same IP as Host Windows system.   To do this, is enabling 'mirrored' network mode:
+
+https://learn.microsoft.com/en-us/windows/wsl/networking#mirrored-mode-networking
+
+https://learn.microsoft.com/en-us/windows/wsl/wsl-config#configuration-settings-for-wslconfig
+
+1. shutdown wsl
+2. edit .wslconfig file
+3. add networkingMode=mirrored

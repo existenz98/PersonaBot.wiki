@@ -6,6 +6,10 @@ https://github.com/fishros/install
 wget http://fishros.com/install -O fishros && . fishros
 ```
 
+# Official way:
+https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html
+
+
 # Hard way:
 build from source
 

@@ -66,6 +66,7 @@ ros2 bag record -a
 
 ***
 Firewall settings:
+
 sudo iptables -A INPUT -p tcp --dport 11311 -j ACCEPT
 sudo iptables -A OUTPUT -p tcp --sport 11311 -j ACCEPT
 sudo iptables -A INPUT -p udp --dport 11311 -j ACCEPT

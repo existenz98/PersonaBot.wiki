@@ -1,7 +1,7 @@
 Turn on low level ROS2 nodes on the control computer
 
 
-1. Enable EtherCAT motors
+1. Enable EtherCAT driver
 ```bash
 /etc/init.d/ethercat start
 ethercat slaves
@@ -16,9 +16,11 @@ ros2 launch motor_node motor_node.launch.py
 ros2 launch robot_node robot_node.launch.py 
 ```
 
-3. Verify everything is working fine
+3. Start EtherCAT commnication
 ```bash
 sh scripts/start.sh 
+
+# check if it is working properly:
 ros2 topic echo /pdo_raw 
 ros2 topic list
 ```

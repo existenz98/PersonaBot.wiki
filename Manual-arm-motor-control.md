@@ -94,7 +94,14 @@ Check if you can see the data structure of RobotCommd
 ros2 interface show interface/msg/RobotCommd
 ```
 
-Try rotate right arm joint 1 for 10 degrees:
+Try rotate arm
 ```
+# enable the motors:
+ros2 topic pub /cmdsub interface/msg/RobotCommd "{mode : 3}" -r 1      
+
+# rotate right arm joint 1 for 10 degrees:
 ros2 topic pub /cmdsub interface/msg/RobotCommd "{mode : 1, joint: [0,0,-10,0,0,0,0,0,0,0,0,0,0,0,0,0], robotvel : [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}" -r 1
+
+# disable the motors:
+ros2 topic pub /cmdsub interface/msg/RobotCommd "{mode : -1}" -r 1
 ```

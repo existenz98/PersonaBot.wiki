@@ -1,3 +1,7 @@
+Motor sequence: 0-1腰部 2-8右臂 9-15左臂
+角度值：  度 （不是弧度）
+
+
 # Control computer : Enable EtherCAT, Launch nodes
 
 1. Enable EtherCAT driver
@@ -8,6 +12,8 @@ ethercat slaves
 
 2. Launch ROS2 nodes for motor control and robot control
 ```bash
+source /opt/ros/humble/setup.bash
+
 cd robot_-v4
 source install/setup.bash
 
@@ -44,10 +50,16 @@ sh disable.sh
 
 How move.sh actually works:
 ```
+# enable
+ros2 topic pub /cmdsub interface/msg/RobotCommd "{mode : 3}" -r 1
+
+# move
 ros2 topic pub /cmdsub interface/msg/RobotCommd "{mode : 1, joint: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], robotvel : [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}" -r 1
+
+# disable
+ros2 topic pub /cmdsub interface/msg/RobotCommd "{mode : -1}" -r 1
 ```
-Motor sequence: 0-1腰部 2-8右臂 9-15左臂
-角度值：  度 （不是弧度）
+
 
 ***
 

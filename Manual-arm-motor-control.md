@@ -32,6 +32,10 @@ ros2 topic list
 
 4. Move robot arm by sending commands
 
+```
+cd scripts/
+```
+
 Enable the motors
 ```
 sh enable.sh
